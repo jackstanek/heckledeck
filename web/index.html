@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Heckledeck — PowerPoint karaoke</title>
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/slides.js"></script>
+    <script defer src="/live.js"></script>
+</head>
+<body>
+    <div id="lobby">
+        <header class="site-head">
+            <b>HECKLEDECK</b><span>POWERPOINT KARAOKE</span>
+            <a href="/replay">Past rounds ↗</a>
+        </header>
+        <main class="lobby-grid">
+            <section class="intro">
+                <p class="eyebrow">THE DECK IS LISTENING</p>
+                <h1>Defend the<br>next slide<span>.</span></h1>
+                <p>Give the talk you didn’t prepare. The deck listens, takes notes, and makes them your problem.</p>
+                <div class="key-hints">
+                    <span><kbd>PgDn</kbd> advance</span><span><kbd>B</kbd> blackout</span>
+                    <span><kbd>D</kbd> host panel</span><span><kbd>Esc</kbd> end round</span>
+                </div>
+            </section>
+            <form id="settings" class="panel">
+                <p class="eyebrow">01 / ROUND SETUP</p>
+                <h2>Set the stage</h2>
+                <label for="presenter">Presenter <small>optional</small></label>
+                <input id="presenter" name="presenter_name" maxlength="60" placeholder="Name on the title slide">
+                <div class="settings-grid">
+                    <div><label for="length">Content slides</label>
+                        <input type="number" id="length" name="length" min="5" max="12" value="8" required></div>
+                    <div><label for="difficulty">Difficulty</label>
+                        <select id="difficulty" name="difficulty">
+                            <option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option>
+                        </select></div>
+                    <div><label for="spice">Spice</label>
+                        <select id="spice" name="spice">
+                            <option value="mild">Mild</option><option value="medium" selected>Medium</option><option value="spicy">Spicy</option>
+                        </select></div>
+                    <div><label for="theme">Theme</label>
+                        <select id="theme" name="theme">
+                            <option value="consulting">Consulting Deck</option><option value="startup">Startup Pitch</option>
+                            <option value="academic">Academic Talk</option><option value="government">Government Briefing</option>
+                        </select></div>
+                </div>
+                <label id="record-option" class="check"><input id="record-audio" type="checkbox" name="record_audio"> Save audio (ask the room first)</label>
+                <button class="primary" type="submit">Prepare round <span>→</span></button>
+                <p id="setup-status" class="hint" role="status"></p>
+            </form>
+            <section id="ready" class="panel" hidden>
+                <p id="ready-step" class="eyebrow">02 / THE REVEAL</p>
+                <h2 id="ready-title">Preparing the deck…</h2>
+                <p id="ready-copy">The title and opening slides are coming together.</p>
+                <button id="reveal" class="primary" hidden>Reveal title <span>→</span></button>
+                <button id="cancel" class="quiet" hidden>Back to setup</button>
+            </section>
+        </main>
+        <footer class="site-foot"><span>LOCAL GAME SESSION</span><span id="connection" role="status">Connecting…</span></footer>
+    </div>
+    <main id="projector" hidden aria-label="Presentation">
+        <div id="slide"></div>
+        <div id="blackout" hidden></div>
+        <aside id="debug" hidden aria-label="Host panel">
+            <div class="debug-head"><b>Host panel</b><button id="fullscreen">Fullscreen</button></div>
+            <pre id="debug-status"></pre>
+            <ol id="transcript-tail"></ol>
+            <form id="transcript">
+                <label for="speech">Typed transcript</label>
+                <div><input id="speech" maxlength="1000" autocomplete="off" placeholder="Add a line of speech…"><button>Add</button></div>
+            </form>
+            <div class="host-controls">
+                <button data-action="advance">Advance</button><button data-action="blackout">Blackout</button>
+                <button data-action="regenerate">Regenerate</button><button data-action="end">End round</button>
+            </div>
+        </aside>
+        <div id="wrap" hidden>
+            <a id="replay-link" href="/replay">Replay this round ↗</a><button id="reset">New round</button>
+        </div>
+    </main>
+    <output id="error" role="alert" hidden></output>
+    <noscript>Heckledeck needs JavaScript to run the presentation.</noscript>
+</body>
+</html>

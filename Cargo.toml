@@ -1,0 +1,28 @@
+[package]
+name = "heckledeck"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", features = ["ws"] }
+clap = { version = "4", features = ["derive", "env"] }
+cpal = { version = "0.15", optional = true }
+hound = { version = "3", optional = true }
+rand = "0.9"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+unicode-normalization = "0.1"
+uuid = { version = "1", features = ["v4"] }
+webrtc-vad = { version = "0.4", optional = true }
+whisper-rs = { version = "0.16", optional = true }
+
+[features]
+audio = ["dep:cpal", "dep:hound", "dep:webrtc-vad", "dep:whisper-rs"]
+metal = ["audio", "whisper-rs/metal"]
